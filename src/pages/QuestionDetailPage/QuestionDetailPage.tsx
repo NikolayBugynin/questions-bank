@@ -61,7 +61,9 @@ export const QuestionDetailPage = () => {
   console.log(question);
 
   //разделяем весь текст на передложения, чтобы сделать отступы согласно макету
-  const sentences = question?.longAnswer.split(/(?<=[.!?])\s+/);
+  const sentences = question?.longAnswer?.split(/(?<=[.!?])\s+/) ?? [];
+
+  const authorName = question?.updatedBy?.username;
 
   return (
     <>
@@ -124,14 +126,13 @@ export const QuestionDetailPage = () => {
               </ul>
             }
           </MetaSection>
-          <div className={styles.authorSection}>
-            <p className={styles.author}>
-              Автор:
-              <span className={styles.authorName}>
-                {question?.updatedBy.username}
-              </span>
-            </p>
-          </div>
+          {authorName && (
+            <div className={styles.authorSection}>
+              <p className={styles.author}>
+                Автор: <span className={styles.authorName}> {authorName}</span>
+              </p>
+            </div>
+          )}
         </SideBarWrapper>
       </div>
     </>

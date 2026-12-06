@@ -30,7 +30,7 @@ export interface Question {
   shortAnswer: string;
   keywords: string[];
   questionSkills: Skill[];
-  updatedBy: Author;
+  updatedBy: Author | null;
 }
 
 export interface QuestionData {

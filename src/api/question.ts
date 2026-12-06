@@ -10,23 +10,26 @@ interface ParamsType {
 export const fetchQuestionById = async (
   params?: ParamsType,
 ): Promise<Question> => {
-  try {
-    const { id } = params || {};
+  const { id } = params || {};
 
-    if (!id) {
-      throw new Error('ID вопроса обязателен');
-    }
-
-    const url = `${API_BASE_URL}/questions/public-questions/${id}`;
-    const response = await axios.get(url);
-
-    if (!response.data) {
-      throw new Error('Api вернул неверный формат данных');
-    }
-
-    return response.data;
-  } catch (error) {
-    console.error('Ошибка fetchQuestionByIdFromAPI', error);
-    throw error;
+  if (!Number.isFinite(id)) {
+    throw new Error('ID вопроса обязателен');
   }
+
+  const url = `${API_BASE_URL}/questions/public-questions/${id}`;
+  const response = await axios.get(url);
+
+  const question = response.data;
+
+  if (
+    !question ||
+    typeof question !== 'object' ||
+    typeof question.id !== 'number' ||
+    typeof question.title !== 'string' ||
+    typeof question.longAnswer !== 'string'
+  ) {
+    throw new Error('Api вернул неверный формат вопроса');
+  }
+
+  return question;
 };
