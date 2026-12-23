@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 interface FetchFunction<P, T> {
-  (params?: P): Promise<T>;
+  (params?: P, signal?: AbortSignal): Promise<T>;
 }
 
 interface UseFetchResult<T> {
@@ -21,17 +21,27 @@ export const useFetch = <T, P>(
   const stringParams = params ? new URLSearchParams(params).toString() : '';
 
   useEffect(() => {
+    const controller = new AbortController();
+
+    let isActual = true;
+
     (async () => {
       try {
         setIsLoading(true);
-        const result = await fetchFunction(params);
-        setData(result);
+        const result = await fetchFunction(params, controller.signal);
+        if (isActual) setData(result);
       } catch (error) {
-        setError(error as Error);
+        if (isActual && (error as Error).name !== 'AbortError')
+          setError(error as Error);
       } finally {
-        setIsLoading(false);
+        if (isActual) setIsLoading(false);
       }
     })();
+
+    return () => {
+      isActual = false;
+      controller.abort();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchFunction, stringParams]);
 

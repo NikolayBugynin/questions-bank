@@ -16,6 +16,7 @@ interface ParamsType {
 
 export const fetchQuestionsFromAPI = async (
   params?: ParamsType,
+  signal?: AbortSignal,
 ): Promise<QuestionData> => {
   try {
     const {
@@ -40,6 +41,7 @@ export const fetchQuestionsFromAPI = async (
         rate,
         keywords,
       },
+      signal
     });
 
     if (!response.data || !Array.isArray(response.data.data)) {

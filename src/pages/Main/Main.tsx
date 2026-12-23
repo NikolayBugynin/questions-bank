@@ -24,6 +24,7 @@ export const Main = () => {
     selectedComplexity: [],
     selectedRate: [],
     searchValueByTitle: '',
+    mode: 'Случайные',
   });
 
   const [currentPage, setCurrentPage] = useState(1);
