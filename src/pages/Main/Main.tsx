@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchQuestionsFromAPI } from '../../api/questions';
 import { FiltersBar } from '../../components/FiltersBar/FiltersBar';
@@ -9,7 +9,7 @@ import { useFilters } from '../../helpers/hooks/useFilters';
 import type { FiltersState } from '../../interfaces';
 
 export const Main = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   //skillId
   const skillIdParam = searchParams.get('skillId');
@@ -32,14 +32,14 @@ export const Main = () => {
   const [isOpenFilterBar, setIsOpenFilterBar] = useState(false);
 
   //  очищаем URL
-  useEffect(() => {
-    if (!skillIdParam && !keyWordParam) return;
+  // useEffect(() => {
+  //   if (!skillIdParam && !keyWordParam) return;
 
-    const next = new URLSearchParams(searchParams);
-    next.delete('skillId');
-    next.delete('keyWord');
-    setSearchParams(next, { replace: true });
-  }, [skillIdParam, keyWordParam, searchParams, setSearchParams]);
+  //   const next = new URLSearchParams(searchParams);
+  //   next.delete('skillId');
+  //   next.delete('keyWord');
+  //   setSearchParams(next, { replace: true });
+  // }, [skillIdParam, keyWordParam, searchParams, setSearchParams]);
 
   const skillsIds = [
     ...filters.selectedSkills.map((s) => s.id),

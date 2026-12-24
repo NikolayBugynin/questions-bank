@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { fetchQuestionById } from '../../api/question';
 import { fetchQuestionsFromAPI } from '../../api/questions';
 import backBtn from '../../assets/images/backBtn.svg';
@@ -35,12 +35,9 @@ export const QuestionDetailPage = () => {
     currentIndex < questions.length - 1 ? questions[currentIndex + 1] : null;
 
   const toggleSkill = (skill: Skill) => {
-    // Переход на главную страницу с параметром skillId
-    navigate(`/?skillId=${skill.id}`);
-  };
-
-  const toggleKeyWord = (word: string) => {
-    navigate(`/?keyWord=${word}`);
+    const params = new URLSearchParams();
+    params.set('skillId', String(skill.id));
+    navigate(`/?${params.toString()}`);
   };
 
   // Обработчики навигации
@@ -118,9 +115,14 @@ export const QuestionDetailPage = () => {
           <MetaSection title='Ключевые слова'>
             {
               <ul className={styles.keyWordsList}>
-                {keyWords?.map((word, index) => (
-                  <li onClick={() => toggleKeyWord(word)} key={index}>
-                    #{word}
+                {keyWords?.map((word) => (
+                  <li key={word}>
+                    {' '}
+                    <Link
+                      to={`/?${new URLSearchParams({ keyWord: word }).toString()}`}
+                    >
+                      #{word}
+                    </Link>
                   </li>
                 ))}
               </ul>
